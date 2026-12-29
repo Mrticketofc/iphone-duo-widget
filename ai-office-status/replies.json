@@ -1,0 +1,52 @@
+{
+  "https://ai-office.getin.xyz/health": {"status": "ok", "database": "up"},
+  "https://ai-office.getin.xyz/api/public/activity": {
+    "status": "active",
+    "working": 7,
+    "queued": 3,
+    "managers": 2,
+    "attention": 2,
+    "departments": [
+      {"name": "Sales", "working": 3, "queued": 1, "managers": 1},
+      {"name": "Marketing", "working": 2, "queued": 0, "managers": 0},
+      {"name": "Finance", "working": 1, "queued": 1, "managers": 0},
+      {"name": "Engineering", "working": 1, "queued": 0, "managers": 1},
+      {"name": "Customer Support", "working": 0, "queued": 1, "managers": 0},
+      {"name": "Legal", "working": 0, "queued": 0, "managers": 0},
+      {"name": "Operations", "working": 0, "queued": 0, "managers": 0},
+      {"name": "Business Development", "working": 0, "queued": 0, "managers": 0}
+    ],
+    "outreach": {
+      "getin": {"firstSent": 64, "target": 100, "repliesReceived": 5, "pendingApproval": 12, "failed": 2},
+      "pplonly": {"firstSent": 100, "target": 100, "repliesReceived": 11, "pendingApproval": 0, "failed": 1}
+    },
+    "inference": {
+      "pc": true,
+      "air": false,
+      "bySlot": [
+        {"slot": 1, "served": 14, "failed": 0},
+        {"slot": 2, "served": 11, "failed": 1},
+        {"slot": 3, "served": 9, "failed": 0},
+        {"slot": 4, "served": 6, "failed": 0},
+        {"slot": 5, "served": 8, "failed": 0},
+        {"slot": 6, "served": 0, "failed": 0}
+      ]
+    },
+    "computers": {"macbook": 0, "studio": 0},
+    "agents": [
+      {"name": "Outreach Writer", "department": "Sales", "status": "working", "lastAt": 0},
+      {"name": "Lead Researcher", "department": "Sales", "status": "working", "lastAt": 0},
+      {"name": "Reply Classifier", "department": "Sales", "status": "working", "lastAt": 0},
+      {"name": "Content Planner", "department": "Marketing", "status": "working", "lastAt": 0},
+      {"name": "Social Scheduler", "department": "Marketing", "status": "working", "lastAt": 0},
+      {"name": "Reconciliation Agent", "department": "Finance", "status": "working", "lastAt": 0},
+      {"name": "Deploy Watcher", "department": "Engineering", "status": "working", "lastAt": 0},
+      {"name": "Follow-up Sender", "department": "Sales", "status": "queued", "lastAt": 0},
+      {"name": "Invoice Chaser", "department": "Finance", "status": "queued", "lastAt": 0},
+      {"name": "Ticket Triage", "department": "Customer Support", "status": "queued", "lastAt": 0},
+      {"name": "Contract Reviewer", "department": "Legal", "status": "idle", "lastAt": 0},
+      {"name": "Vendor Checker", "department": "Operations", "status": "idle", "lastAt": 0},
+      {"name": "Partnership Scout", "department": "Business Development", "status": "idle", "lastAt": 0}
+    ]
+  }
+}

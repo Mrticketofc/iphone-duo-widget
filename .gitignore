@@ -1,0 +1,5 @@
+# Checker output, rebuilt on each run
+ai-office-status/*.svg
+ai-office-status/index.html
+ai-office-status/preview.json
+ai-office-status/kept/
