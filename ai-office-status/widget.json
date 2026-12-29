@@ -1,8 +1,8 @@
 {
- "skill": "f578aba9.c011b96b",
+ "skill": "f578aba9.6ccaf253",
  "harness": "1.1",
  "name": "AI Office Status",
- "prompt": "make me a widget that will show the status of the ai office, the GetIn and PeopleOnly first sends against the 100 a day goal, and which of my computers, laptop or Mac Studio, are live, and let me press one to open my Claude Code there, speak a task to it and see the output as it goes",
+ "prompt": "make me a widget that will show the status of the ai office, the GetIn and PeopleOnly first sends against the 100 a day goal, and which of my computers, laptop or Mac Studio, are live, and let me press one to open my Claude Code there, speak a task to it and see the output as it goes, and so I can see exactly what the AI office is working on, what every agent is doing, and how it's overall performing",
  "look": {
   "level": 2,
   "style": "Lit windows",

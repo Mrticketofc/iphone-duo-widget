@@ -97,11 +97,14 @@ widget = {
     const f = ctx.family, s = ctx.state, c = s.cur, small = f === "small", W = ctx.width - 40, H = ctx.height - 40;
     const log = Array.isArray(s.log) ? s.log : [], fails = log.filter(v => !v).length;
     const stale = !!c && ctx.now - c.at > OLD, tone = c && !c.up ? accent : ink;
+    const a = c && c.up && s.act ? s.act : null;
+    // How the office does overall: how many of its agents ran in the last 24 hours, or run now. It stands beside Up from large on.
+    const all = a && Array.isArray(a.agents) ? a.agents : [], day = all.filter(g => g[2] > 0 || (g[3] && ctx.now - g[3] < 86400000)).length;
+    const pulse = all.length && (f === "large" || f === "extraLarge" || f === "extraWide") ? t(day + " of " + all.length + " agents ran in 24 h", 13, "regular", { color: muted }) : null;
     const hero = HStack({ spacing: 6, height: small ? 22 : 34, ...LEFT },
       t(c ? (c.up ? "Up" : "Down") : ctx.loadError ? "No reading" : "Checking", small ? 17 : c ? 28 : 20, "bold", { color: tone, accentable: true }),
-      c ? Icon(c.up ? "check-circle" : "warning-circle", { style: "fill", font: small ? 17 : 20, color: tone }) : null);
+      c ? Icon(c.up ? "check-circle" : "warning-circle", { style: "fill", font: small ? 17 : 20, color: tone }) : null, pulse ? Spacer({ minLength: 8 }) : null, pulse);
     const age = (font = 13) => Text({ date: c.at, style: "relative" }, { font, color: muted, lineLimit: 1, height: font === 13 ? 16 : 18, ...LEFT });
-    const a = c && c.up && s.act ? s.act : null;
     // The office itself runs on the Mac Studio, so its own check says whether that Mac is on. The other 2 report to the office.
     const fresh = !!c && ctx.now - c.at <= OLD, on = { mac: fresh ? c.up : null, air: fresh && a && a.inf ? a.inf.airOn : null, pc: fresh && a && a.inf ? a.inf.pcOn : null };
     // The plates: each Mac's own report of Claude Code, else for the Mac Studio the office's answer.
@@ -159,10 +162,13 @@ widget = {
       const lh = xl ? 24 : 22;
       const sends = reach.map(([k, v, b]) => VStack({ spacing: 0 }, row(xl ? k.split(" reach")[0] + " first emails" : k, v, lh), meter(b, W),
         xl ? second(b ? count(b.replies, "reply", "replies") + " \u00B7 " + b.failed + " failed \u00B7 " + b.pending + " to approve" : "No counts yet", 13, { color: muted, height: 18, ...LEFT }) : Spacer({ height: 6 })));
+      // Who works right now, by name, as many as the line holds: the rest as a count.
+      const busy = all.filter(g => g[2] === 2).map(g => g[0]), fit = []; for (const nm of busy) if ((fit.join(", ") + nm).length <= 20 || !fit.length) fit.push(nm); else break;
+      const who = busy.length ? fit.join(", ") + (busy.length > fit.length ? " +" + (busy.length - fit.length) : "") : a.working ? a.working + " working" : a.queued ? a.queued + " queued" : "Nobody";
       const inf = a.inf, macs = [machRow("Mac Studio", inf && inf.mac, lh, on.mac), machRow("Gaming PC", inf && inf.pc, lh, on.pc)];
       // Large: the agents in 1 line, who needs attention, the first emails, the 2 machines' requests. Extra large adds each department, the replies, and the MacBook Air.
       if (!xl) return VStack({ ...root, ...col }, head, hero, Spacer({ height: 8 }), windows(log, 24, KEEP, W), Spacer({ minLength: 8 }),
-        row("Agents", a.working + " working \u00B7 " + a.queued + " queued", lh), attnRow(lh), sends, macs, Spacer({ minLength: 8 }), plates(44, 15, true, on));
+        row("Working now", who, lh, busy.length ? {} : { color: muted }), attnRow(lh), sends, macs, Spacer({ minLength: 8 }), plates(44, 15, true, on));
       return VStack({ ...root, ...col }, head, hero, Spacer({ height: 4 }), since, Spacer({ height: 12 }), windows(log, 24, KEEP, W), Spacer({ minLength: 6 }),
         lines ? null : label("Departments"), lines ? shown.slice(0, 5).map(d => row(d.name, depWord(d), 24, d.working ? {} : { color: muted })) : pairs.slice(0, 4), attnRow(24), sends,
         label("Model requests, last 50"), macs, on.air === false ? row("MacBook Air", "Model runner off", 24, { color: muted }) : machRow("MacBook Air", inf && inf.air, 24, on.air), Spacer({ minLength: 6 }), plates(44, 15, true, on));
